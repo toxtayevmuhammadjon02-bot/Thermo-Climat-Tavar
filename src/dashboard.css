@@ -1,0 +1,358 @@
+.metrics,
+.insights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.metrics .metric {
+  display: flex;
+  flex-direction: column;
+  padding: 17px 19px;
+  gap: 6px;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.metric:hover {
+  border-color: #cadaff;
+  box-shadow: 0 5px 14px #1734790c;
+}
+.metric span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #516079;
+  font-size: 13px;
+  font-weight: 530;
+}
+.metric i,
+.lowItems i {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 10px;
+  flex: none;
+}
+.blue i {
+  background: #eaf1ff;
+  color: #2458ed;
+}
+.violet i {
+  background: #f0ebff;
+  color: #7545e6;
+}
+.green i {
+  background: #e1f9ef;
+  color: #029b72;
+}
+.orange i {
+  background: #fff1e3;
+  color: #e47815;
+}
+.metric strong,
+.chartSummary {
+  display: block;
+  letter-spacing: -0.045em;
+  font-size: clamp(19px, 1.65vw, 29px);
+  font-weight: 680;
+  line-height: 1.25;
+  margin-top: 4px;
+}
+.metric strong small,
+.chartSummary small {
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  font-size: 13px;
+}
+.insights {
+  grid-template-columns: minmax(0, 1.8fr) minmax(322px, 1fr);
+}
+.cardHead,
+.stockValue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cardHead a,
+.stockValue {
+  font-size: 12.5px;
+  font-weight: 560;
+}
+.cardHead a {
+  color: var(--blue);
+}
+.cardHead a:hover {
+  text-decoration: underline;
+}
+.cardHead select {
+  font-size: 12px;
+  font-weight: 500;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 7px;
+  color: #485971;
+}
+.graph,
+.stockCard {
+  display: flex;
+  flex-direction: column;
+}
+.chartSummary {
+  margin: 8px 0 2px;
+  font-size: 24px;
+}
+.plot {
+  position: relative;
+  flex: 1;
+  min-height: 165px;
+  margin: 25px 12px 33px 63px;
+  cursor: crosshair;
+}
+.yaxis,
+.plot > svg,
+.guide,
+.xaxis {
+  position: absolute;
+  width: 100%;
+  pointer-events: none;
+}
+.plot > svg {
+  height: 100%;
+  overflow: visible;
+}
+.yaxis {
+  border-bottom: 1px dashed #dbe4f0;
+}
+.yaxis span,
+.xaxis span {
+  font-size: 11px;
+  font-weight: 450;
+  color: #75849b;
+  white-space: nowrap;
+}
+.yaxis span {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 12px);
+  transform: translateY(-50%);
+}
+.xaxis {
+  display: flex;
+  justify-content: space-between;
+  top: calc(100% + 12px);
+  width: calc(100% + 28px);
+  left: -14px;
+}
+.guide {
+  height: 100%;
+  width: 1px;
+  border-left: 1px dashed #5582ff;
+}
+.guide i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--blue);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #2458ed1e;
+  transform: translate(-55%, -50%);
+}
+.guide span {
+  position: absolute;
+  background: #132a50;
+  top: 12%;
+  color: white;
+  white-space: nowrap;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.stockCard em {
+  font-style: normal;
+  color: #cb6015;
+  background: #fff1e2;
+  letter-spacing: 0;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.lowItems {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 7px 0 5px;
+}
+.lowItems a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 0;
+  flex: 1;
+}
+.lowItems a + a {
+  border-top: 1px solid #edf1f7;
+}
+.lowItems a:hover b {
+  color: var(--blue);
+}
+.lowItems i {
+  width: 35px;
+  height: 35px;
+  background: #f2f5fa;
+  color: #687f9f;
+}
+.lowItems span {
+  min-width: 0;
+}
+.lowItems b,
+.lowItems small {
+  display: block;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lowItems small {
+  font-size: 11px;
+  margin-top: 2px;
+}
+.lowItems strong {
+  font-weight: 580;
+  font-size: 12px;
+  white-space: nowrap;
+  margin-left: auto;
+  color: #cc5616;
+  background: #fff4ec;
+  border-radius: 7px;
+  padding: 4px 7px;
+}
+.stockValue {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 470;
+}
+.stockValue b {
+  color: var(--ink);
+}
+section.recent.card {
+  padding: 0;
+  overflow: hidden;
+}
+.recent .cardHead {
+  padding: 19px 22px;
+}
+.recent .tablewrap {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.recent th,
+.recent td {
+  padding: 13px 22px;
+  white-space: nowrap;
+}
+.recent .badge:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.firstSteps,
+.emptyWarehouse {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.firstSteps h2 {
+  margin-bottom: 4px;
+}
+.firstSteps button {
+  text-align: left;
+  padding: 15px;
+  min-height: 78px;
+  height: auto;
+  flex: 1;
+  border-radius: 11px;
+  border-color: var(--line);
+  white-space: normal;
+  justify-content: flex-start;
+  gap: 13px;
+}
+.firstSteps button span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #eaf1ff;
+  border-radius: 11px;
+  color: var(--blue);
+}
+.firstSteps button:nth-of-type(2) span {
+  background: #f2edff;
+  color: #7742de;
+}
+.firstSteps button:nth-of-type(3) span {
+  background: #e1f9ef;
+  color: #029b72;
+}
+.firstSteps button > svg {
+  margin-left: auto;
+  color: #75849b;
+}
+.firstSteps small {
+  display: block;
+  font-weight: 430;
+  margin-top: 3px;
+}
+.firstSteps b {
+  font-size: 14px;
+}
+.emptyWarehouse {
+  background: linear-gradient(160deg, #f1f6ff, white);
+  align-items: center;
+  justify-content: center;
+  min-height: 225px;
+  text-align: center;
+}
+.emptyWarehouse > svg,
+.emptyWarehouse a {
+  color: var(--blue);
+}
+.emptyWarehouse a {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 590;
+}
+.emptyWarehouse p {
+  color: var(--muted);
+  margin: 0 0 5px;
+  max-width: 245px;
+  font-size: 13px;
+}
+.lowItems.normal strong {
+  color: #244980;
+  background: #eef4ff;
+}
+@media (max-width: 540px) {
+  .firstSteps button {
+    padding: 12px;
+    gap: 9px;
+  }
+  .firstSteps button span {
+    width: 35px;
+    height: 35px;
+  }
+  .firstSteps small {
+    font-size: 11px;
+  }
+}
